@@ -21,8 +21,8 @@ func ChunkCount(n int) int {
 
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
-	size := len(nums) / k  // every chunk gets at least this
-	extra := len(nums) % k // the first `extra` chunks get 1etxra
+	size := len(nums) / k  //every chunk gets at least this
+	extra := len(nums) % k //the first `extra` chunks get 1etxra
 	start := 0
 	for i := 0; i < k; i++ {
 		end := start + size
@@ -48,15 +48,15 @@ func MergeTwo(a, b []int) []int {
 			j++
 		}
 	}
-	// one slice is used up append whatever is left of other
+	//one slice is used up append whatever is left of other
 	result = append(result, a[i:]...)
 	result = append(result, b[j:]...)
 	return result
 }
 
-func MergeAll(chunks [][]int) []int {
+func MergeAll(chunks [][]int) []int { //mergeall merges sorted chunks into one sorted slice
 	result := []int{}
-	for _, chunk := range chunks {
+	for _, chunk := range chunks { //merge the next chunk intosorted result
 		result = MergeTwo(result, chunk)
 	}
 	return result
